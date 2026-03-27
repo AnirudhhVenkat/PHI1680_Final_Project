@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gator Queue — UF Basketball Wait Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs></defs>
+        <rect width="48" height="48" rx="8" fill="#052A3A"></rect>
+        <path d="M12 30c6-10 24-12 28-6-6 8-18 12-28 6z" fill="#FF6B35" opacity="0.95"/>
+        <circle cx="20" cy="20" r="2" fill="#052A3A" />
+      </svg>
+      <div>
+        <div class="title">Gator Queue</div>
+        <div class="subtitle">UF Basketball Wait Estimator</div>
+      </div>
+    </div>
+    <div class="header-note">Pick a game and get an estimated entry-line wait</div>
+  </header>
+
+  <main class="container">
+    <section class="panel panel-left">
+      <div class="card">
+        <h2>Select a Game</h2>
+        <p class="muted">Which UF home game are you going to?</p>
+        <label class="select-wrap">
+          <select id="gameSelect" aria-label="Choose a game"></select>
+        </label>
+
+        <div class="arrive-row">
+          <label for="arrivalInput">If you want, adjust arrival (min before tipoff)</label>
+          <input id="arrivalInput" type="range" min="10" max="120" value="60" />
+          <div class="arrive-value"><span id="arrivalVal">60</span> min</div>
+        </div>
+
+        <div class="explain">Estimates use historical gate-congestion, opponent demand, day/time and rivalry effects. Tap a game to see the breakdown.</div>
+      </div>
+      <div class="card small">
+        <h3>Quick Tips</h3>
+        <ul>
+          <li>Arrive earlier for rivalry or ranked opponents.</li>
+          <li>Evening weekend games tend to be busiest.</li>
+          <li>This is an estimator — local conditions and security checks vary.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel panel-right">
+      <div id="resultCard" class="card result empty">
+        <div class="result-inner">
+          <div class="result-top">
+            <div>
+              <div id="gameTitle" class="game-title">Select a game</div>
+              <div id="gameMeta" class="muted">Tipoff • Opponent • Rank</div>
+            </div>
+            <div id="waitBadge" class="wait-badge">—</div>
+          </div>
+
+          <div class="wait-area">
+            <div class="wait-large" id="waitLarge">—</div>
+            <div class="wait-sub" id="waitSub">Estimated time in line</div>
+
+            <div class="bar-wrap">
+              <div class="bar-bg">
+                <div id="barFill" class="bar-fill" style="width:0%"></div>
+              </div>
+              <div class="bar-legend"><span id="barMax">0</span> min</div>
+            </div>
+          </div>
+
+          <div id="breakdown" class="breakdown muted">
+            <div>Pick a game to see how the estimate is calculated.</div>
+          </div>
+
+          <div class="card-controls" style="margin-top:12px;display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="copyLinkBtn" class="btn">Copy Link</button>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input id="reportWaitInput" type="number" min="1" placeholder="report wait (min)" style="width:140px;padding:8px;border-radius:8px;border:1px solid rgba(12,44,60,0.06)">
+                <button id="reportWaitBtn" class="btn">Report</button>
+              </div>
+            </div>
+            <div id="submitResponse" class="muted" style="font-size:13px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card small" id="confidenceCard">
+        <h3>Confidence</h3>
+        <div id="confidenceText">—</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>Made for UF fans • Opensource estimator • Works offline</div>
+    <div class="credit">Files: <code>index.html</code>, <code>style.css</code>, <code>app.js</code></div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
